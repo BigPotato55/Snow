@@ -2,19 +2,25 @@
 
 A GNOME Shell extension with snow, trees, ornaments and an occasional Santa sleigh. It targets GNOME Shell 46–50 on Wayland and X11. Live GNOME testing is still needed.
 
-## Download
-
-Download [Snow-GNOME.zip](https://github.com/BigPotato55/Snow/raw/refs/heads/main/GNOME/Snow-GNOME.zip). Keep the ZIP archive intact.
-
 ## Install
 
-If the file is in `~/Downloads`, run
+Clone the repository if you have not already done so
 
 ```bash
-gnome-extensions install "$HOME/Downloads/Snow-GNOME.zip"
+git clone https://github.com/BigPotato55/Snow.git
+cd Snow/GNOME
 ```
 
-Log out and back in if the extension is not listed. Then enable it with
+If you already have the repository, open a terminal in its `GNOME` folder.
+
+Copy the extension files into your GNOME extensions directory
+
+```bash
+mkdir -p "$HOME/.local/share/gnome-shell/extensions/snow@bigpotato55"
+cp -r metadata.json extension.js scene.js assets "$HOME/.local/share/gnome-shell/extensions/snow@bigpotato55/"
+```
+
+Log out and back in if GNOME does not list the extension. Then enable it
 
 ```bash
 gnome-extensions enable snow@bigpotato55
@@ -26,6 +32,6 @@ The extension draws on the primary monitor and hides in the Activities overview.
 
 ## Development
 
-From this folder, run `node test-scene.js` to test the animation and `python3 package.py` to rebuild the ZIP.
+From this folder, run `node test-scene.js` to test the animation.
 
 To regenerate the bundled PNG artwork from the KDE assets, run `python3 build_assets.py` with PySide6 installed.

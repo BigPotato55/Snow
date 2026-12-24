@@ -2,13 +2,18 @@
 
 A transparent desktop overlay built with Python and Qt 6. The project has been tried on KDE Plasma 6.5 (Wayland).
 
-## Download
-
-Download [Snow-KDE.zip](https://github.com/BigPotato55/Snow/raw/refs/heads/main/KDE/Snow-KDE.zip) and extract it.
-
 ## Install and run
 
-Open a terminal in the extracted `Snow-KDE` folder, then run
+Clone the repository if you have not already done so
+
+```bash
+git clone https://github.com/BigPotato55/Snow.git
+cd Snow/KDE
+```
+
+If you already have the repository, open a terminal in its `KDE` folder.
+
+Create a virtual environment and install the dependencies
 
 ```bash
 python3 -m venv .venv
@@ -28,6 +33,6 @@ python snow.py --help
 
 Use `--no-decorations` to hide trees, ornaments and Santa.
 
-## Development
+## Tests
 
-From this folder, run `python3 -m unittest discover -s tests -v` to test the animation. Rebuild the download with `python3 tools/package.py`.
+From this folder, run `python3 -m unittest discover -s tests -v`.

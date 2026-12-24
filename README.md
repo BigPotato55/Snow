@@ -1,15 +1,14 @@
 # Snow ❄️
 
-Festive desktop snow for Linux. Choose your desktop to find its files, download and installation instructions.
+Festive desktop snow for Linux with trees, ornaments and a flying Santa.
 
-| Desktop | Project folder | Download |
-| --- | --- | --- |
-| KDE Plasma | [KDE/](KDE/) | [Snow-KDE.zip](https://github.com/BigPotato55/Snow/raw/refs/heads/main/KDE/Snow-KDE.zip) |
-| GNOME | [GNOME/](GNOME/) | [Snow-GNOME.zip](https://github.com/BigPotato55/Snow/raw/refs/heads/main/GNOME/Snow-GNOME.zip) |
+## Choose your desktop
 
-Each folder contains the source files, a downloadable package and its own README.
+- [KDE Plasma](KDE/) — [installation instructions](KDE/README.md)
+- [GNOME](GNOME/) — [installation instructions](GNOME/README.md)
 
-- [KDE installation](KDE/README.md)
-- [GNOME installation](GNOME/README.md)
+Each folder contains the source code and artwork for that desktop.
 
-See [LICENSE](LICENSE) for licensing.
+## License
+
+See [LICENSE](LICENSE).
