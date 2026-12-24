@@ -31,6 +31,15 @@ class Bobble:
     scale: float
 
 
+@dataclass
+class Sleigh:
+    x: float
+    y: float
+    width: float
+    speed: float
+    elapsed: float = 0
+
+
 class SnowScene:
     """Maintain particles in logical screen pixels and advance them in seconds."""
 
@@ -54,6 +63,8 @@ class SnowScene:
             for _ in range(5 if decorations else 0)
         ]
         self.bobbles = []
+        self.sleigh = None
+        self.sleigh_wait = 8.0
 
     def resize(self, width, height):
         width, height = max(1, width), max(1, height)
@@ -77,6 +88,18 @@ class SnowScene:
 
         if not self.decorations:
             return
+        if self.sleigh is None:
+            self.sleigh_wait -= dt
+            if self.sleigh_wait <= 0:
+                width = min(480, max(180, self.width * 0.30))
+                self.sleigh = Sleigh(-width, self.height * self.random.uniform(.12, .32),
+                                     width, max(140, self.width / 7))
+        else:
+            self.sleigh.elapsed += dt
+            self.sleigh.x += self.sleigh.speed * dt
+            if self.sleigh.x > self.width:
+                self.sleigh = None
+                self.sleigh_wait = self.random.uniform(25, 55)
         if len(self.bobbles) < 4 and self.random.random() < 1 - math.exp(-0.3 * dt):
             self.bobbles.append(Bobble(
                 self.random.choice(("red", "green", "blue")),

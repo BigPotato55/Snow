@@ -1,6 +1,7 @@
 """A transparent, animated desktop snow overlay."""
 
 import argparse
+import math
 from pathlib import Path
 import sys
 import time
@@ -15,6 +16,19 @@ from snow_model import SnowScene
 
 ASSETS = Path(__file__).resolve().parent
 TREE_ASSET = ASSETS / "Tree-illustrated.svg"
+
+
+def load_sleigh_image():
+    renderer = QSvgRenderer(str(ASSETS / "Santa-sleigh.svg"))
+    if not renderer.isValid():
+        return QPixmap()
+    image = QPixmap(600, 200)
+    image.fill(Qt.GlobalColor.transparent)
+    painter = QPainter(image)
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+    renderer.render(painter)
+    painter.end()
+    return image
 
 
 def load_tree_image():
@@ -47,6 +61,7 @@ class SnowWidget(QWidget):
         self.setGeometry(screen.geometry())
         self.scene = SnowScene(self.width(), self.height(), flakes, decorations, seed)
         self.tree_image = load_tree_image() if decorations else QPixmap()
+        self.sleigh_image = load_sleigh_image() if decorations else QPixmap()
         self.bobble_images = {
             color: QPixmap(str(ASSETS / f"{color.title()}_bobble.png"))
             for color in ("red", "green", "blue")
@@ -83,6 +98,12 @@ class SnowWidget(QWidget):
         painter.fillRect(self.rect(), Qt.GlobalColor.transparent)
         painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_SourceOver)
         painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+        if self.scene.sleigh:
+            sleigh = self.scene.sleigh
+            target = QRectF(sleigh.x, sleigh.y + math.sin(sleigh.elapsed * 3) * 7,
+                            sleigh.width, sleigh.width / 3)
+            if not self.sleigh_image.isNull():
+                painter.drawPixmap(target, self.sleigh_image, QRectF(self.sleigh_image.rect()))
         for bobble in self.scene.bobbles:
             self.draw_image(painter, self.bobble_images[bobble.color],
                             bobble.x, bobble.y, bobble.scale)

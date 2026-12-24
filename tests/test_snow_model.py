@@ -4,6 +4,25 @@ from snow_model import SnowScene
 
 
 class SnowSceneTests(unittest.TestCase):
+    def test_sleigh_flies_and_returns_after_a_pause(self):
+        scene = SnowScene(1000, 800, count=0, seed=7)
+        scene.sleigh_wait = 0
+        scene.advance(0.1)
+        self.assertIsNotNone(scene.sleigh)
+        start = scene.sleigh.x
+        scene.advance(0.1)
+        self.assertGreater(scene.sleigh.x, start)
+        scene.sleigh.x = scene.width + 1
+        scene.advance(0.1)
+        self.assertIsNone(scene.sleigh)
+        self.assertTrue(25 <= scene.sleigh_wait <= 55)
+
+    def test_decorations_off_hides_sleigh(self):
+        scene = SnowScene(1000, 800, count=0, decorations=False)
+        scene.sleigh_wait = 0
+        scene.advance(0.1)
+        self.assertIsNone(scene.sleigh)
+
     def test_trees_use_large_scales(self):
         scene = SnowScene(1920, 1080, seed=42)
         self.assertTrue(scene.trees)

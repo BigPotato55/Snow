@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="200" viewBox="0 0 600 200">
+<defs>
+ <linearGradient id="red" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#ff7560"/><stop offset="1" stop-color="#a11936"/></linearGradient>
+ <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d89a57"/><stop offset="1" stop-color="#784124"/></linearGradient>
+</defs>
+<!-- Gift sack and presents -->
+<path d="M37 110 Q18 72 49 62 Q71 48 89 69 Q111 83 105 112Z" fill="#94613d" stroke="#573b29" stroke-width="2"/>
+<path d="M49 66 Q61 60 75 69" fill="none" stroke="#ffd277" stroke-width="4"/>
+<g stroke="#7e3e28" stroke-width="1.5">
+ <rect x="82" y="77" width="30" height="31" rx="3" fill="#45b79c"/>
+ <rect x="95" y="77" width="5" height="31" fill="#ffdb78"/>
+</g>
+<!-- Santa -->
+<path d="M115 113 Q112 84 135 76 Q161 70 180 109Z" fill="url(#red)"/>
+<path d="M162 85 Q179 99 199 92" fill="none" stroke="#c92c40" stroke-width="15" stroke-linecap="round"/>
+<circle cx="200" cy="92" r="8" fill="#fff3df"/>
+<circle cx="147" cy="64" r="20" fill="#f3bf98"/>
+<path d="M130 67 Q132 89 151 92 Q167 84 167 68 Q159 77 150 72 Q141 77 130 67Z" fill="#f6fbff" stroke="#d1e5eb" stroke-width="2"/>
+<circle cx="157" cy="61" r="2.5" fill="#40332e"/>
+<circle cx="167" cy="66" r="5" fill="#f0aa8c"/>
+<path d="M124 54 Q123 28 148 24 Q166 22 174 39 Q155 33 151 53Z" fill="url(#red)"/>
+<path d="M125 54 Q145 47 164 52" stroke="#fff9ee" stroke-width="8" stroke-linecap="round" fill="none"/>
+<circle cx="174" cy="40" r="7" fill="#fff9ee"/>
+<!-- Sleigh body and gold runners -->
+<path d="M26 104 Q38 136 82 144 L172 144 Q202 138 216 110 Q227 95 235 105 Q241 115 229 118 Q214 119 210 137 Q197 162 169 165 L78 165 Q36 155 26 104Z" fill="url(#red)" stroke="#782039" stroke-width="3"/>
+<path d="M33 114 Q65 153 169 151 Q202 146 216 115" fill="none" stroke="#ffd477" stroke-width="4"/>
+<path d="M69 163 L61 181 M162 164 L155 181 M30 178 Q125 190 210 177 Q225 174 226 162" fill="none" stroke="#e9b64e" stroke-width="5" stroke-linecap="round"/>
+<!-- Reins -->
+<path d="M201 92 Q264 131 347 104 M201 95 Q314 143 465 99" fill="none" stroke="#d9a24e" stroke-width="2.5"/>
+<!-- Deer, facing right -->
+<g transform="translate(320 78)">
+  <path d="M9 34 L-4 26 Q-8 22 -6 19 L10 23" fill="#f6e1bb"/>
+  <path d="M20 43 L6 60 L-8 63 M37 45 L27 64 L14 68 M56 43 L69 59 L83 58 M67 39 L83 48 L96 44" fill="none" stroke="#784124" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="39" cy="34" rx="33" ry="17" fill="url(#fur)" stroke="#754124" stroke-width="2"/>
+  <path d="M59 33 Q69 18 70 5 L84 9 Q82 27 66 40Z" fill="url(#fur)"/>
+  <path d="M68 8 Q57 0 59 -12 M62 -4 L51 -9 M60 -9 L66 -17 M77 6 Q85 -8 80 -19 M84 -7 L94 -13 M81 -13 L73 -20" fill="none" stroke="#c99554" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M71 8 Q62 -3 56 1 Q58 10 70 13" fill="#d39a62"/>
+  <ellipse cx="81" cy="12" rx="16" ry="11" fill="url(#fur)"/>
+  <circle cx="84" cy="9" r="2.5" fill="#35271f"/>
+  <circle cx="96" cy="14" r="5" fill="#613b2b"/>
+  <path d="M64 26 Q71 31 76 27" fill="none" stroke="#cc3440" stroke-width="5"/>
+  <circle cx="70" cy="32" r="4" fill="#ffd36a"/>
+  <path d="M29 20 Q40 31 52 45" stroke="#b62939" stroke-width="5" fill="none"/>
+ </g><g transform="translate(448 64)">
+  <path d="M9 34 L-4 26 Q-8 22 -6 19 L10 23" fill="#f6e1bb"/>
+  <path d="M20 43 L6 60 L-8 63 M37 45 L27 64 L14 68 M56 43 L69 59 L83 58 M67 39 L83 48 L96 44" fill="none" stroke="#784124" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="39" cy="34" rx="33" ry="17" fill="url(#fur)" stroke="#754124" stroke-width="2"/>
+  <path d="M59 33 Q69 18 70 5 L84 9 Q82 27 66 40Z" fill="url(#fur)"/>
+  <path d="M68 8 Q57 0 59 -12 M62 -4 L51 -9 M60 -9 L66 -17 M77 6 Q85 -8 80 -19 M84 -7 L94 -13 M81 -13 L73 -20" fill="none" stroke="#c99554" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M71 8 Q62 -3 56 1 Q58 10 70 13" fill="#d39a62"/>
+  <ellipse cx="81" cy="12" rx="16" ry="11" fill="url(#fur)"/>
+  <circle cx="84" cy="9" r="2.5" fill="#35271f"/>
+  <circle cx="96" cy="14" r="5" fill="#ef554c"/>
+  <path d="M64 26 Q71 31 76 27" fill="none" stroke="#cc3440" stroke-width="5"/>
+  <circle cx="70" cy="32" r="4" fill="#ffd36a"/>
+  <path d="M29 20 Q40 31 52 45" stroke="#b62939" stroke-width="5" fill="none"/>
+ </g></svg>
