@@ -2,6 +2,29 @@
 
 A festive desktop snow overlay for Linux, built with Python and Qt 6. Snowflakes drift across the screen while trees and ornaments add a little seasonal decoration.
 
+## GNOME Shell version
+
+The `gnome/` directory contains a separate GNOME Shell extension for Wayland and X11. It draws on the primary monitor, with snow, trees, ornaments and occasional Santa flybys. It hides in the Activities overview.
+
+The extension targets GNOME Shell 46–50. The animation model and package have been checked locally, but live GNOME Shell testing is still needed.
+
+From the repository directory, build and install the extension with
+
+```bash
+python3 gnome/package.py
+gnome-extensions install gnome/snow@bigpotato55.zip
+```
+
+Log out and back in if GNOME does not list the newly installed extension, then enable it with
+
+```bash
+gnome-extensions enable snow@bigpotato55
+```
+
+Use `gnome-extensions disable snow@bigpotato55` to stop it. Do not run the Qt overlay at the same time unless you want both effects.
+
+The bundled PNG assets are ready to use. To regenerate them after editing the artwork, run `python3 gnome/build_assets.py` with PySide6 installed. The standalone animation test runs with `node gnome/test-scene.js`.
+
 The trees use a transparent vector illustration with snowy branches, warm lights, and colorful ornaments. The original bitmap remains available as a fallback. To regenerate the illustration, run `python3 tools/generate_tree.py`.
 
 ## Install

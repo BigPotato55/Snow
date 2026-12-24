@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {SnowScene} from './scene.js';
+
+const scene = new SnowScene(1920, 1080, () => 0.5);
+assert.equal(scene.trees.length, 5);
+assert.equal(scene.wait, 8);
+scene.wait = 0;
+scene.advance(0.1);
+assert.ok(scene.sleigh);
+const x = scene.sleigh.x;
+scene.advance(0.1);
+assert.ok(scene.sleigh.x > x);
+scene.sleigh.x = scene.width + 1;
+scene.advance(0.1);
+assert.equal(scene.sleigh, null);
+assert.ok(scene.wait >= 25 && scene.wait <= 55);
+scene.resize(960, 540);
+assert.equal(scene.width, 960);
+assert.equal(scene.height, 540);
+console.log('GNOME scene tests passed');
