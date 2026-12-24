@@ -7,12 +7,28 @@ import time
 
 from PySide6.QtCore import QRectF, Qt, QTimer
 from PySide6.QtGui import QColor, QIcon, QPainter, QPixmap
+from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import QApplication, QWidget
 
 from snow_model import SnowScene
 
 
 ASSETS = Path(__file__).resolve().parent
+TREE_ASSET = ASSETS / "Tree-illustrated.svg"
+
+
+def load_tree_image():
+    """Rasterize the vector once, keeping the transparent background."""
+    renderer = QSvgRenderer(str(TREE_ASSET))
+    if not renderer.isValid():
+        return QPixmap(str(ASSETS / "Tree.png"))
+    image = QPixmap(500, 500)
+    image.fill(Qt.GlobalColor.transparent)
+    painter = QPainter(image)
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+    renderer.render(painter)
+    painter.end()
+    return image
 
 
 class SnowWidget(QWidget):
@@ -30,7 +46,7 @@ class SnowWidget(QWidget):
             raise RuntimeError("No desktop screen is available.")
         self.setGeometry(screen.geometry())
         self.scene = SnowScene(self.width(), self.height(), flakes, decorations, seed)
-        self.tree_image = QPixmap(str(ASSETS / "Tree.png")) if decorations else QPixmap()
+        self.tree_image = load_tree_image() if decorations else QPixmap()
         self.bobble_images = {
             color: QPixmap(str(ASSETS / f"{color.title()}_bobble.png"))
             for color in ("red", "green", "blue")
@@ -102,7 +118,7 @@ def main():
     parser.add_argument("--seed", type=int, help="repeatable initial arrangement")
     args = parser.parse_args()
     app = QApplication([sys.argv[0]])
-    app.setWindowIcon(QIcon(str(ASSETS / "Tree.png")))
+    app.setWindowIcon(QIcon(load_tree_image()))
     try:
         window = SnowWidget(args.flakes, args.fps, not args.no_decorations, args.seed)
     except RuntimeError as error:

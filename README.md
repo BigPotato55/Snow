@@ -2,6 +2,8 @@
 
 A festive desktop snow overlay for Linux, built with Python and Qt 6. Snowflakes drift across the screen while trees and ornaments add a little seasonal decoration.
 
+The trees use a transparent vector illustration with snowy branches, warm lights, and colorful ornaments. The original bitmap remains available as a fallback. To regenerate the illustration, run `python3 tools/generate_tree.py`.
+
 ## Install
 
 From the repository directory, create a virtual environment and install the dependencies.
