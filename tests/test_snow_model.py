@@ -4,6 +4,11 @@ from snow_model import SnowScene
 
 
 class SnowSceneTests(unittest.TestCase):
+    def test_trees_use_large_scales(self):
+        scene = SnowScene(1920, 1080, seed=42)
+        self.assertTrue(scene.trees)
+        self.assertTrue(all(0.30 <= tree.scale <= 0.70 for tree in scene.trees))
+
     def test_seed_repeats_initial_scene(self):
         first = SnowScene(800, 600, seed=42)
         second = SnowScene(800, 600, seed=42)

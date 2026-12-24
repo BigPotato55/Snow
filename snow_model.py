@@ -50,7 +50,7 @@ class SnowScene:
         self.trees = [
             Tree(self.random.uniform(0, self.width),
                  max(0, self.height - self.random.randint(50, 200)),
-                 self.random.uniform(0.15, 0.35))
+                 self.random.uniform(0.30, 0.70))
             for _ in range(5 if decorations else 0)
         ]
         self.bobbles = []
