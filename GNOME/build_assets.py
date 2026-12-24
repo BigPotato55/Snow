@@ -7,7 +7,7 @@ from PySide6.QtGui import QPixmap, QPainter, QImage
 from PySide6.QtCore import Qt
 from PySide6.QtSvg import QSvgRenderer
 
-root = Path(__file__).resolve().parents[1]
+root = Path(__file__).resolve().parents[1] / "KDE"
 out = Path(__file__).resolve().parent / "assets"
 app = QApplication([])
 out.mkdir(exist_ok=True)
