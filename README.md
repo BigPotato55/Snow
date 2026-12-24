@@ -1,41 +1,51 @@
-# Snow!❄️
-> "We want our snow back! Merry Christmas! ❄️:)❄️"
-### Why this exists
-In the rush of modern life and flat, gray UI, we've forgotten the beauty of a silent, snow-covered screen. This project brings the tradition of Christmas to your Linux desktop.
+# Snow ❄️
 
-🛠 Requirements & Compatibility
+A festive desktop snow overlay for Linux, built with Python and Qt 6. Snowflakes drift across the screen while trees and ornaments add a little seasonal decoration.
 
-This application is built using the Qt 6 Framework and is optimized for modern Linux environments.
+## Install
 
-Tested Environments: 
+From the repository directory, create a virtual environment and install the dependencies.
 
-* KDE Plasma 6.5 (Wayland)
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-* COSMIC DE
+## Run
 
-Dependencies: Python 3, pip, and PySide6.
+```bash
+python snow.py
+```
 
-🚀 Installation & Usage
+Stop the overlay with **Ctrl+C** in the terminal where it was launched.
 
-Install PySide6:
+### Options
 
+| Option | Description |
+| --- | --- |
+| `--flakes 250` | Set the number of flakes from 0 to 2000. Default 100. |
+| `--fps 30` | Set the target frame rate from 15 to 120. Default 60. |
+| `--no-decorations` | Hide trees and ornaments. |
+| `--seed 42` | Repeat the initial arrangement. |
+| `--help` | Show all options. |
 
-    pip install PySide6
+For a lighter effect, try `python snow.py --flakes 60 --fps 30`.
 
- Clone the Repository:
+## Desktop compatibility
 
-    git clone https://github.com/ShilohAntonyJohn/Snow
+The overlay targets the primary screen and requests a transparent, click-through, always-on-top window. The desktop compositor ultimately decides how to handle these window hints.
 
-Run the Application:
+The project has been tried on KDE Plasma 6.5 (Wayland) and COSMIC. If the overlay does not cover the desired windows, use your desktop's window rules to adjust fullscreen or stacking behavior. On COSMIC, the Sticky Windows setting may also help.
 
-Navigate to the project directory and execute:
+[Original demo on X](https://x.com/ShilohAJohn/status/2001232432734069119)
 
-    python snow.py
+## Tests
 
-❄️ Pro-Tips for the Best Experience
+Run the animation tests from the repository directory. They do not require a graphical desktop.
 
-* KDE Plasma Users: To have snow fall over your active windows, right-click the Christmas tree icon and select Fullscreen Mode from the top bar/window rules.
+```bash
+python -m unittest discover -s tests -v
+```
 
-* COSMIC Users: Enable Sticky Windows in your settings to ensure the snow effect stays layered on top of your workspace.
-
-See it in Action: Check out the demo on X/Twitter: https://x.com/ShilohAJohn/status/2001232432734069119
+See [LICENSE](LICENSE) for licensing.

@@ -1,198 +1,115 @@
+"""A transparent, animated desktop snow overlay."""
+
+import argparse
+from pathlib import Path
 import sys
+import time
+
+from PySide6.QtCore import QRectF, Qt, QTimer
+from PySide6.QtGui import QColor, QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import QApplication, QWidget
-from PySide6.QtCore import Qt, QTimer, QRectF, QPointF
-from PySide6.QtGui import QPainter, QColor, QPixmap, QIcon
-import random
-import math
+
+from snow_model import SnowScene
+
+
+ASSETS = Path(__file__).resolve().parent
+
 
 class SnowWidget(QWidget):
-    def __init__(self):
+    def __init__(self, flakes=100, fps=60, decorations=True, seed=None):
         super().__init__()
-        # --- Crucial Wayland/KDE/Click-Through Setup ---
-        
-        # 1. Set the window flags. These flags tell the Wayland compositor 
-        # that the window is frameless, stays on top, and ignores mouse input.
         self.setWindowFlags(
-            Qt.WindowType.FramelessWindowHint |
-            Qt.WindowType.WindowStaysOnTopHint |
-            Qt.WindowType.WindowTransparentForInput
+            Qt.WindowType.FramelessWindowHint
+            | Qt.WindowType.WindowStaysOnTopHint
+            | Qt.WindowType.WindowTransparentForInput
         )
-        # 2. Enable a fully transparent background (must be done before showing)
-        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
-        
-        # 3. Set the geometry to cover the entire screen
-        screen = QApplication.primaryScreen().geometry()
-        self.setGeometry(screen)
-        
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         self.setWindowTitle("Snow Overlay")
-        self.show()
-
-        # --- Snow Data ---
-        self.width = screen.width()
-        self.height = screen.height()
-        self.snowflakes = []
-        self.init_snowflakes(100)
-        self.tree_image = QPixmap("Tree.png")
+        screen = QApplication.primaryScreen()
+        if screen is None:
+            raise RuntimeError("No desktop screen is available.")
+        self.setGeometry(screen.geometry())
+        self.scene = SnowScene(self.width(), self.height(), flakes, decorations, seed)
+        self.tree_image = QPixmap(str(ASSETS / "Tree.png")) if decorations else QPixmap()
         self.bobble_images = {
-            "red": QPixmap("Red_bobble.png"),
-            "green": QPixmap("Green_bobble.png"),
-            "blue": QPixmap("Blue_bobble.png")
-        }
-        self.bobble_colors = list(self.bobble_images.keys())
-        # List to hold currently falling bobbles
-        self.bobbles = []
-        self.max_falling_bobbles = 4 # The maximum allowed at any given time
-        # Tree code
-        self.max_trees = 5
-        self.trees = []
-        self.init_trees()
-        
-        # --- Animation Loop (60 FPS) ---
+            color: QPixmap(str(ASSETS / f"{color.title()}_bobble.png"))
+            for color in ("red", "green", "blue")
+        } if decorations else {}
+        self.last_frame = time.monotonic()
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.update_snow)
-        self.timer.start(16) # ~60 FPS (1000ms / 60 frames)
+        self.timer.start(round(1000 / fps))
+        self.show()
 
-    def init_snowflakes(self, count):
-        for _ in range(count):
-            self.snowflakes.append({
-                "x": random.randint(0, self.width),
-                "y": random.randint(-self.height, 0),
-                "size": random.uniform(2.0, 5.0),
-                "speed": random.uniform(1.0, 3.0),
-                "wobble": random.uniform(0, 100)
-            })
-    def init_trees(self):
-        """Initializes a fixed number of trees with random positions."""
-        for _ in range(self.max_trees):
-            self.trees.append({
-                "x": random.randint(0, self.width),
-                "y": self.height - random.randint(50, 200), # Place trees near the bottom
-                "visible": True,
-                "scale": random.uniform(0.15, 0.35) # For variation in size
-            })
+    def resizeEvent(self, event):
+        if hasattr(self, "scene"):
+            self.scene.resize(event.size().width(), event.size().height())
+        super().resizeEvent(event)
+
     def update_snow(self):
-        spawn_chance = 0.005 # 0.5% chance per frame to spawn a new bobble
-        if len(self.bobbles) < self.max_falling_bobbles and random.random() < spawn_chance:
-            
-            # Choose a random color
-            color = random.choice(self.bobble_colors)
-            
-            # Define a bobble that starts off-screen (top)
-            self.bobbles.append({
-                "color": color,
-                "x": random.randint(0, self.width),
-                "y": -50, # Start above the top edge
-                "speed": random.uniform(3.0, 6.0),
-                "size": random.uniform(0.1, 0.2) # Scale them slightly
-            })
+        now = time.monotonic()
+        self.scene.advance(now - self.last_frame)
+        self.last_frame = now
+        self.update()
 
-        # 2. Move Existing Bobbles and Remove when off-screen
-        bobbles_to_keep = []
-        for bobble in self.bobbles:
-            bobble["y"] += bobble["speed"]
-            
-            # Check if bobble is still on screen (bottom edge)
-            if bobble["y"] < self.height:
-                bobbles_to_keep.append(bobble)
-        
-        self.bobbles = bobbles_to_keep
-        for flake in self.snowflakes:
-            flake["y"] += flake["speed"]
-            # Add wind/wobble effect using sine wave
-            flake["x"] += math.sin(flake["y"] / 50 + flake["wobble"]) * 0.5
-            
-            # Reset if off screen
-            if flake["y"] > self.height:
-                flake["y"] = random.randint(-50, -10)
-                flake["x"] = random.randint(0, self.width)
-        
-        if random.random() < 0.01: # 1% chance per frame (adjust for speed)
-            # Pick a random tree index
-            tree_index = random.randint(0, self.max_trees - 1)
-            
-            # Toggle its visibility
-            self.trees[tree_index]["visible"] = not self.trees[tree_index]["visible"]
-        # This triggers the paintEvent to redraw the window
-        self.update() 
+    @staticmethod
+    def draw_image(painter, pixmap, x, y, scale, centered_at_bottom=False):
+        if pixmap.isNull():
+            return
+        width, height = pixmap.width() * scale, pixmap.height() * scale
+        target = QRectF(x - width / 2, y - height if centered_at_bottom else y,
+                        width, height)
+        painter.drawPixmap(target, pixmap, QRectF(pixmap.rect()))
 
     def paintEvent(self, event):
-        # QPainter handles all drawing for Qt widgets
         painter = QPainter(self)
-        
-        # 1. Set the background to fully transparent (Qt handles the compositing)
-        painter.fillRect(self.rect(), QColor(0, 0, 0, 0))
-        for bobble in self.bobbles:
-            pixmap = self.bobble_images.get(bobble["color"])
-            
-            if pixmap and not pixmap.isNull():
-                # Calculate scaled dimensions
-                width = pixmap.width() * bobble["size"]
-                height = pixmap.height() * bobble["size"]
-                
-                # Draw the bobble
-                painter.drawPixmap(
-                    int(bobble["x"] - width / 2),
-                    int(bobble["y"]),
-                    int(width), int(height),
-                    pixmap
-                )
-        for tree in self.trees:
-            if tree["visible"]:
-                if not self.tree_image.isNull():
-                    # Draw image if loaded
-                    width = self.tree_image.width() * tree["scale"]
-                    height = self.tree_image.height() * tree["scale"]
-                    painter.drawPixmap(tree["x"] - width / 2, # Center the tree drawing
-                                       tree["y"] - height,
-                                       width, height, 
-                                       self.tree_image)
-                else:
-                    # Fallback: Draw a simple green triangle if image failed to load
-                    painter.setBrush(QColor(0, 100, 0)) # Dark Green
-                    painter.setPen(Qt.PenStyle.NoPen)
-                    
-                    # Draw a triangle (simple tree shape)
-                    points = [
-                        QPointF(tree["x"], tree["y"] - 100 * tree["scale"]),  # Top point
-                        QPointF(tree["x"] - 50 * tree["scale"], tree["y"]),   # Bottom left
-                        QPointF(tree["x"] + 50 * tree["scale"], tree["y"])    # Bottom right
-                    ]
-                    painter.drawPolygon(points)
-        # 2. Draw Snowflakes
-        # White color (255, 255, 255) with 80% opacity (204)
-        snowflake_color = QColor(255, 255, 255, 204)
-        
-        # No outline (Pen) and use the color for the fill (Brush)
-        painter.setPen(Qt.PenStyle.NoPen) 
-        painter.setBrush(snowflake_color)
-        
-        for flake in self.snowflakes:
-            # Draw a circle (ellipse with equal width/height)
-            rect = QRectF(
-                flake["x"] - flake["size"],
-                flake["y"] - flake["size"],
-                flake["size"] * 2,
-                flake["size"] * 2
-            )
-            painter.drawEllipse(rect)
+        painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_Source)
+        painter.fillRect(self.rect(), Qt.GlobalColor.transparent)
+        painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_SourceOver)
+        painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+        for bobble in self.scene.bobbles:
+            self.draw_image(painter, self.bobble_images[bobble.color],
+                            bobble.x, bobble.y, bobble.scale)
+        for tree in self.scene.trees:
+            if tree.visible:
+                self.draw_image(painter, self.tree_image, tree.x, tree.y,
+                                tree.scale, centered_at_bottom=True)
+        painter.setPen(Qt.PenStyle.NoPen)
+        painter.setBrush(QColor(255, 255, 255, 204))
+        for flake in self.scene.flakes:
+            painter.drawEllipse(QRectF(flake.x - flake.size, flake.y - flake.size,
+                                       flake.size * 2, flake.size * 2))
+        painter.end()
+
+
+def bounded_int(low, high):
+    def parse(value):
+        number = int(value)
+        if not low <= number <= high:
+            raise argparse.ArgumentTypeError(f"must be between {low} and {high}")
+        return number
+    return parse
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Show a desktop snow overlay.")
+    parser.add_argument("--flakes", type=bounded_int(0, 2000), default=100,
+                        help="number of snowflakes (default: 100)")
+    parser.add_argument("--fps", type=bounded_int(15, 120), default=60,
+                        help="target frame rate (default: 60)")
+    parser.add_argument("--no-decorations", action="store_true",
+                        help="hide trees and falling ornaments")
+    parser.add_argument("--seed", type=int, help="repeatable initial arrangement")
+    args = parser.parse_args()
+    app = QApplication([sys.argv[0]])
+    app.setWindowIcon(QIcon(str(ASSETS / "Tree.png")))
+    try:
+        window = SnowWidget(args.flakes, args.fps, not args.no_decorations, args.seed)
+    except RuntimeError as error:
+        print(error, file=sys.stderr)
+        return 1
+    return app.exec()
 
 
 if __name__ == "__main__":
-    # Ensure only one instance of QApplication is created
-    app = QApplication(sys.argv)
-    icon_path = "Tree.png"
-    try:
-        app_icon = QIcon(icon_path)
-        
-        if not app_icon.isNull():
-            # --- 2. Apply the icon to the entire application ---
-            app.setWindowIcon(app_icon)
-        else:
-            print(f"Warning: Could not load icon file at {icon_path}")
-            
-    except Exception as e:
-        print(f"Error loading icon: {e}")
-    win = SnowWidget()
-    
-    # Run the application event loop
-    sys.exit(app.exec())
+    sys.exit(main())
