@@ -22,8 +22,9 @@
 <path d="M125 54 Q145 47 164 52" stroke="#fff9ee" stroke-width="8" stroke-linecap="round" fill="none"/>
 <circle cx="174" cy="40" r="7" fill="#fff9ee"/>
 <!-- Sleigh body and gold runners -->
-<path d="M26 104 Q38 136 82 144 L172 144 Q202 138 216 110 Q227 95 235 105 Q241 115 229 118 Q214 119 210 137 Q197 162 169 165 L78 165 Q36 155 26 104Z" fill="url(#red)" stroke="#782039" stroke-width="3"/>
-<path d="M33 114 Q65 153 169 151 Q202 146 216 115" fill="none" stroke="#ffd477" stroke-width="4"/>
+<path d="M26 104 Q65 115 102 108 Q154 120 207 105 Q227 95 235 105 Q241 115 229 118 Q214 119 210 137 Q197 162 169 165 L78 165 Q36 155 26 104Z" fill="url(#red)" stroke="#782039" stroke-width="3"/>
+<path d="M33 111 Q87 124 145 119 Q186 122 215 110 M44 132 Q83 158 169 151 Q196 147 209 128" fill="none" stroke="#ffd477" stroke-width="4" stroke-linecap="round"/>
+<path d="M78 137 Q91 123 104 137 Q112 147 122 136 Q132 125 142 137 Q154 148 169 132" fill="none" stroke="#ffc85b" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M69 163 L61 181 M162 164 L155 181 M30 178 Q125 190 210 177 Q225 174 226 162" fill="none" stroke="#e9b64e" stroke-width="5" stroke-linecap="round"/>
 <!-- Reins -->
 <path d="M201 92 Q264 131 347 104 M201 95 Q314 143 465 99" fill="none" stroke="#d9a24e" stroke-width="2.5"/>
