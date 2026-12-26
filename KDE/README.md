@@ -24,6 +24,8 @@ python snow.py
 
 Stop the overlay with **Ctrl+C**. Plasma window rules may affect whether it stays above other windows.
 
+On Plasma, Snow creates a KWin rule to keep its overlay above other windows on first launch. This adds a rule named **Snow Overlay — keep above** in System Settings → Window Management → Window Rules. You can edit or remove it there. Use `python snow.py --no-kwin-rule` to skip creating the rule. The rule requires `kreadconfig6`, `kwriteconfig6` and `gdbus`.
+
 ## Options
 
 ```bash

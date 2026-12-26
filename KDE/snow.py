@@ -12,6 +12,7 @@ from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import QApplication, QWidget
 
 from snow_model import SnowScene
+from kwin_rule import ensure_kwin_rule
 
 
 ASSETS = Path(__file__).resolve().parent
@@ -137,8 +138,14 @@ def main():
     parser.add_argument("--no-decorations", action="store_true",
                         help="hide trees and falling ornaments")
     parser.add_argument("--seed", type=int, help="repeatable initial arrangement")
+    parser.add_argument("--no-kwin-rule", action="store_true",
+                        help="do not create a KDE keep-above window rule")
     args = parser.parse_args()
     app = QApplication([sys.argv[0]])
+    app.setApplicationName("snow-desktop")
+    app.setDesktopFileName("snow-desktop")
+    if not args.no_kwin_rule:
+        ensure_kwin_rule()
     app.setWindowIcon(QIcon(load_tree_image()))
     try:
         window = SnowWidget(args.flakes, args.fps, not args.no_decorations, args.seed)
