@@ -9,6 +9,8 @@ Festive desktop snow for Linux with trees, ornaments and a flying Santa.
 
 Each folder contains the source code and artwork for that desktop.
 
+Arch Linux packaging recipes are in [KDE/aur/](KDE/aur/) and [GNOME/aur/](GNOME/aur/). They build the `snow-desktop-git` and `snow-gnome-shell-git` packages respectively.
+
 ## License
 
 See [LICENSE](LICENSE).

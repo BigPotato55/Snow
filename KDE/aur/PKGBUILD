@@ -1,0 +1,31 @@
+pkgname=snow-desktop-git
+pkgver=0.r22.g9225a15
+pkgrel=1
+pkgdesc='Festive Qt desktop snow overlay with trees and a flying Santa'
+arch=('any')
+url='https://github.com/BigPotato55/Snow'
+license=('GPL-3.0-only')
+depends=('python' 'pyside6')
+makedepends=('git')
+source=("snow::git+https://github.com/BigPotato55/Snow.git#branch=main")
+sha256sums=('SKIP')
+
+pkgver() {
+    cd "$srcdir/snow"
+    printf '0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+package() {
+    cd "$srcdir/snow"
+    local appdir="$pkgdir/usr/lib/snow-desktop"
+    install -d "$appdir" "$pkgdir/usr/bin"
+    install -m644 KDE/snow.py KDE/snow_model.py KDE/Tree.png \
+        KDE/Tree-illustrated.svg KDE/Santa-sleigh.svg \
+        KDE/Red_bobble.png KDE/Green_bobble.png KDE/Blue_bobble.png "$appdir/"
+    cat > "$pkgdir/usr/bin/snow-desktop" <<'SCRIPT'
+#!/bin/sh
+exec python /usr/lib/snow-desktop/snow.py "$@"
+SCRIPT
+    chmod 755 "$pkgdir/usr/bin/snow-desktop"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
